@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+   <button class="lib" onclick="library()"><h2>Library</h2></button>
+   <p id="dropdown"></p>
+    <center>
+        <h1  id="chatbot-title">Chatbot 🤖</h1>
+        <h3  id="welcome">welcome to the chatbot interface!</h3>
+        <div id="chatbox"></div>
+        <textarea id="userInput" oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea><br>
+        <button  id="button" onclick="sendMessage()" >send</button>
+    </center>
+<script>
+function sendMessage() {
+    let userText = document.getElementById("userInput").value;
+
+    let chatbox = document.getElementById("chatbox");
+    chatbox.innerHTML += "<p class='user'>You: " + userText + "</p>";
+
+    fetch("/get", {
+        method: "POST",
+        body: new URLSearchParams({msg: userText}),
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        chatbox.innerHTML += "<p class='bot'> " + data.response + "</p>";
+        document.getElementById("userInput").value = "";
+    });
+}
+let arr = []
+function sendMessage()
+{
+    let value= document.getElementById("userInput").value;
+    if(value !==""){
+    arr.push(value);
+    document.getElementById("userInput").value="";
+}
+}
+function library()
+{
+
+    document.getElementById("dropdown").innerHTML=arr.join("<br>");
+
+}
+</script>
+
+    
+</body>
+</html>
